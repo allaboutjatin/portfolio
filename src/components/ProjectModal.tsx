@@ -6,7 +6,6 @@ import {
   Play, 
   ExternalLink, 
   Tv, 
-  CheckCircle2, 
   Sliders
 } from 'lucide-react';
 import { ProjectItem } from '../types';
@@ -107,20 +106,20 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                     <h3 id="project-modal-title" className="font-sans font-bold text-sm sm:text-lg text-white tracking-tight truncate">
                       {project.title}
                     </h3>
-                    <span className="px-2 sm:px-2.5 py-0.5 text-[9px] sm:text-[10px] font-mono-code bg-white/10 text-white border border-white/15 rounded-full font-semibold">
-                      {project.categoryLabel}
-                    </span>
-                    {project.isComingSoon ? (
+                    {project.isComingSoon && (
                       <span className="px-2 sm:px-2.5 py-0.5 text-[9px] sm:text-[10px] font-mono-code bg-amber-400 text-black font-bold rounded-md">
                         COMING SOON
                       </span>
-                    ) : (
+                    )}
+                    <span className="px-2 sm:px-2.5 py-0.5 text-[9px] sm:text-[10px] font-mono-code bg-white/10 text-white border border-white/15 rounded-full font-semibold">
+                      {project.categoryLabel}
+                    </span>
+                    {!project.isComingSoon && (
                       <span className="px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-mono-code bg-white/5 text-slate-400 rounded-md">
                         {project.year}
                       </span>
                     )}
                   </div>
-                  <p className="text-[10px] sm:text-xs text-slate-400 font-mono-code mt-0.5 truncate">{project.subtitle || project.clientOrContext}</p>
                 </div>
               </div>
 
@@ -230,87 +229,42 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 </div>
               </div>
 
-              {/* Description & Technical Breakdown */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-                
-                {/* Left: Overview & Narrative (7 Cols) */}
-                <div className="md:col-span-7 space-y-4">
-                  <div>
-                    <h4 className="text-xs uppercase tracking-wider text-slate-400 font-mono-code font-bold mb-2">
-                      PROJECT NARRATIVE & CHALLENGE
-                    </h4>
-                    <p className="text-sm text-slate-300 leading-relaxed">
-                      {project.overview}
-                    </p>
-                  </div>
-
-                  {project.supervisorReview && (
-                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10 text-xs sm:text-sm text-slate-300 leading-relaxed space-y-1">
-                      <span className="text-[10px] font-mono-code uppercase font-bold text-sky-400 block">
-                        SUPERVISOR & CLIENT EVALUATION
-                      </span>
-                      <p>{project.supervisorReview}</p>
+              {/* Technical Metadata & Software Suite */}
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+                <div className="md:col-span-7 p-5 rounded-2xl bg-white/5 border border-white/10 space-y-4">
+                  <h4 className="text-xs uppercase tracking-wider text-slate-400 font-mono-code font-bold">
+                    PRODUCTION METADATA
+                  </h4>
+                  <div className="space-y-3 text-xs font-mono-code">
+                    <div className="flex justify-between gap-4 pb-2 border-b border-white/10">
+                      <span className="text-slate-400 shrink-0">Category:</span>
+                      <span className="text-white font-bold text-right">{project.categoryLabel}</span>
                     </div>
-                  )}
+                    <div className="flex justify-between gap-4 pb-2 border-b border-white/10">
+                      <span className="text-slate-400 shrink-0">Year:</span>
+                      <span className="text-white font-bold text-right">{project.year}</span>
+                    </div>
+                    <div className="flex justify-between gap-4 pb-2 border-b border-white/10">
+                      <span className="text-slate-400 shrink-0">Render Engine:</span>
+                      <span className="text-emerald-400 font-bold text-right">{project.renderEngine}</span>
+                    </div>
+                  </div>
+                </div>
 
-                  {/* Key Technical Highlights */}
+                <div className="md:col-span-5 p-5 rounded-2xl bg-white/5 border border-white/10 flex flex-col justify-between space-y-4">
                   <div>
-                    <h4 className="text-xs uppercase tracking-wider text-slate-400 font-mono-code font-bold mb-2.5">
-                      TECHNICAL DELIVERABLES
+                    <h4 className="text-xs uppercase tracking-wider text-slate-400 font-mono-code font-bold mb-3">
+                      SOFTWARE SUITE
                     </h4>
-                    <div className="grid grid-cols-1 gap-2">
-                      {project.technicalHighlights.map((highlight, idx) => (
-                        <div key={idx} className="flex items-start space-x-2 text-xs text-slate-300 font-mono-code bg-white/5 p-2.5 rounded-xl border border-white/10">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                          <span>{highlight}</span>
-                        </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.softwareStack.map((tech) => (
+                        <span key={tech} className="px-2.5 py-1 rounded-md bg-white/10 border border-white/15 text-[11px] font-mono-code text-white">
+                          {tech}
+                        </span>
                       ))}
                     </div>
                   </div>
                 </div>
-
-                {/* Right: Technical Specs & Toolchain (5 Cols) */}
-                <div className="md:col-span-5 space-y-4">
-                  <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-4">
-                    <h4 className="text-xs uppercase tracking-wider text-slate-400 font-mono-code font-bold">
-                      PRODUCTION METADATA
-                    </h4>
-                    
-                    <div className="space-y-3 text-xs font-mono-code">
-                      <div className="flex justify-between pb-2 border-b border-white/10">
-                        <span className="text-slate-400">Context:</span>
-                        <span className="text-white font-bold">{project.clientOrContext}</span>
-                      </div>
-                      <div className="flex justify-between pb-2 border-b border-white/10">
-                        <span className="text-slate-400">Render Engine:</span>
-                        <span className="text-emerald-400 font-bold">{project.renderEngine}</span>
-                      </div>
-                      <div className="flex justify-between pb-2 border-b border-white/10">
-                        <span className="text-slate-400">Polycount / Mesh:</span>
-                        <span className="text-sky-400 font-bold">{project.polycount || 'Nanite Geometry'}</span>
-                      </div>
-                      <div className="flex justify-between pb-2 border-b border-white/10">
-                        <span className="text-slate-400">Duration / Scope:</span>
-                        <span className="text-slate-300 font-bold">{project.duration || 'Full Production'}</span>
-                      </div>
-                    </div>
-
-                    {/* Software Stack */}
-                    <div className="pt-2">
-                      <span className="text-[10px] text-slate-400 font-mono-code uppercase block mb-2 font-bold">
-                        SOFTWARE SUITE
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.softwareStack.map((tech) => (
-                          <span key={tech} className="px-2.5 py-1 rounded-md bg-white/10 border border-white/15 text-[11px] font-mono-code text-white">
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
               </div>
 
             </div>

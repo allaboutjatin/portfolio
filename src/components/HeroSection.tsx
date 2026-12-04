@@ -101,14 +101,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     fontSizeMultiplier: 1.0,
                     fontWeight: 700,
                     fontStyle: 'normal',
-                    fontFamily: "'Outfit', 'Space Grotesk', sans-serif"
+                    fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif"
                   },
                   {
                     text: 'Kumar',
                     fontSizeMultiplier: 1.0,
                     fontWeight: 400,
                     fontStyle: 'italic',
-                    fontFamily: "'Instrument Serif', serif"
+                    fontFamily: "'Newsreader', Georgia, serif"
                   }
                 ]}
                 particleSize={isMobile ? 2.3 : 2.4}
@@ -187,7 +187,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                           text: 'Creating ',
                           fontWeight: 700,
                           fontStyle: 'normal',
-                          fontFamily: "'Syne', 'Outfit', sans-serif",
+                          fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
                           color: '#ffffff',
                           fontSizeMultiplier: 1.0
                         },
@@ -195,7 +195,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                           text: 'photoreal',
                           fontWeight: 400,
                           fontStyle: 'italic',
-                          fontFamily: "'Instrument Serif', serif",
+                          fontFamily: "'Newsreader', Georgia, serif",
                           color: '#e4e4e7',
                           fontSizeMultiplier: 1.15
                         }
@@ -205,7 +205,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                           text: '3D cinematics',
                           fontWeight: 400,
                           fontStyle: 'italic',
-                          fontFamily: "'Instrument Serif', serif",
+                          fontFamily: "'Newsreader', Georgia, serif",
                           color: '#e4e4e7',
                           fontSizeMultiplier: 1.15
                         }
@@ -215,7 +215,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                           text: 'and high-end CGI.',
                           fontWeight: 700,
                           fontStyle: 'normal',
-                          fontFamily: "'Syne', 'Outfit', sans-serif",
+                          fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
                           color: '#ffffff',
                           fontSizeMultiplier: 1.0
                         }
@@ -227,7 +227,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                           text: 'Creating ',
                           fontWeight: 700,
                           fontStyle: 'normal',
-                          fontFamily: "'Syne', 'Outfit', sans-serif",
+                          fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
                           color: '#ffffff',
                           fontSizeMultiplier: 1.0
                         },
@@ -235,7 +235,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                           text: 'photoreal 3D cinematics',
                           fontWeight: 400,
                           fontStyle: 'italic',
-                          fontFamily: "'Instrument Serif', serif",
+                          fontFamily: "'Newsreader', Georgia, serif",
                           color: '#b5b5b5',
                           fontSizeMultiplier: 1.08
                         }
@@ -245,7 +245,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                           text: 'and high-end CGI.',
                           fontWeight: 700,
                           fontStyle: 'normal',
-                          fontFamily: "'Syne', 'Outfit', sans-serif",
+                          fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
                           color: '#ffffff',
                           fontSizeMultiplier: 1.0
                         }

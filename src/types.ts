@@ -8,23 +8,13 @@ export type ProjectCategory =
 
 export type RenderPassType = 'beauty' | 'wireframe' | 'clay' | 'normal' | 'depth' | 'ao';
 
-export interface BreakdownStep {
-  id: string;
-  name: string;
-  description: string;
-  software: string[];
-  imageUrl: string;
-}
-
 export interface ProjectItem {
   id: string;
   title: string;
-  subtitle: string;
   category: '3d-modeling' | 'vfx-simulation' | 'lookdev-lighting' | 'animation-rigging' | 'environments';
   categoryLabel: string;
   year: string;
   duration?: string;
-  clientOrContext: string; // e.g. "Graduation Capstone / Academy Feature", "Commercial Spec LookDev"
   featured: boolean;
   isComingSoon?: boolean;
   comingSoonLabel?: string;
@@ -34,7 +24,6 @@ export interface ProjectItem {
   youtubeUrl?: string;
   breakdownYoutubeId?: string;
   breakdownYoutubeUrl?: string;
-  breakdownTitle?: string;
   passes: {
     beauty: string;
     wireframe: string;
@@ -46,11 +35,6 @@ export interface ProjectItem {
   polycount?: string;
   renderEngine: string;
   softwareStack: string[];
-  overview: string;
-  technicalHighlights: string[];
-  supervisorReview?: string;
-  breakdownPipeline?: BreakdownStep[];
-  nodeGraphNotes?: string;
 }
 
 export interface SoftwareSkill {

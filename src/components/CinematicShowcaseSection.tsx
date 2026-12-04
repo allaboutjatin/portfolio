@@ -3,9 +3,7 @@ import {
   Film, 
   Play, 
   Layers, 
-  ExternalLink,
-  Sparkles,
-  Radio
+  ExternalLink
 } from 'lucide-react';
 import { PROJECTS_DATA } from '../data/projectsData';
 import { ProjectItem } from '../types';
@@ -46,9 +44,6 @@ export const CinematicShowcaseSection: React.FC<CinematicShowcaseSectionProps> =
           <h2 className="text-2xl sm:text-5xl font-display font-semibold text-white tracking-tight leading-[1.15]">
             4K <em className="font-serif-italic font-normal text-[#9a9a9a] not-italic text-[1.08em] tracking-tight">Cinematic</em> Showcase
           </h2>
-          <p className="text-[#9a9a9a] text-xs sm:text-base max-w-2xl mt-1.5 sm:mt-2 leading-relaxed">
-            Select any project from the interactive playlist to immediately stream its 4K cinematic film, production master audio, and breakdown workflow.
-          </p>
         </div>
 
         {/* ONE UNIFIED MASTER CINEMA WORKSTATION DECK */}
@@ -59,29 +54,10 @@ export const CinematicShowcaseSection: React.FC<CinematicShowcaseSectionProps> =
           glowIntensity={0.95}
           backgroundColor="#090a0d"
           colors={['#38bdf8', '#818cf8', '#34d399']}
-          className="w-full shadow-2xl overflow-hidden border border-white/10"
+          className="w-full shadow-2xl overflow-hidden border border-white/10 font-sans"
         >
-          {/* Workstation Top Control Bar */}
-          <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-gradient-to-r from-white/[0.04] via-white/[0.02] to-transparent border-b border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div className="flex items-center space-x-2.5">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-500" />
-              </span>
-              <span className="text-xs font-mono-code font-bold uppercase tracking-wider text-slate-200 flex items-center gap-1.5">
-                <Radio className="w-3.5 h-3.5 text-cyan-400" />
-                <span>4K CINEMATIC PRODUCTION STREAMER</span>
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono-code bg-white/5 border border-white/10 px-2.5 py-1 rounded-md text-slate-400">
-                DCI 4K • 24 FPS • 48kHz PCM
-              </span>
-            </div>
-          </div>
-
           {/* Unified Middle Area: 4K Cinema Player (Left) + Interactive Project Playlist (Right) */}
-          <div className="p-4 sm:p-6 lg:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="p-4 sm:p-6 lg:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start font-sans">
             
             {/* Left Column: 4K Cinema Viewport (7 Cols) */}
             <div className="lg:col-span-7 flex flex-col space-y-4">
@@ -112,60 +88,17 @@ export const CinematicShowcaseSection: React.FC<CinematicShowcaseSectionProps> =
                     <img
                       src={selectedProject.heroImage}
                       alt={selectedProject.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
                     
-                    {/* Play / Title & Info Overlay across all projects */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/30 flex flex-col justify-between p-4 sm:p-6 transition-all group-hover:via-black/30">
-                      
-                      {/* Top Badges */}
-                      <div className="flex items-center justify-between w-full pointer-events-none">
-                        <div className="flex items-center space-x-1.5 sm:space-x-2">
-                          <span className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-black/80 backdrop-blur-md border border-white/20 text-[9px] sm:text-[11px] font-mono-code text-white">
-                            {selectedProject.categoryLabel}
-                          </span>
-                          <span className="px-1.5 sm:px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-[9px] sm:text-[10px] font-mono-code text-emerald-300 font-semibold">
-                            {selectedProject.renderEngine}
-                          </span>
+                    {/* Center Play Icon Only (No Text Overlays on Thumbnail) */}
+                    {!selectedProject.isComingSoon && (
+                      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <div className="w-11 h-11 sm:w-16 sm:h-16 rounded-full bg-black/55 backdrop-blur-md border border-white/30 text-white flex items-center justify-center shadow-2xl transform transition-all group-hover:scale-110 group-hover:bg-white group-hover:text-black">
+                          <Play className="w-5 h-5 sm:w-7 sm:h-7 fill-current translate-x-0.5" />
                         </div>
-
-                        {selectedProject.duration && (
-                          <span className="px-1.5 sm:px-2 py-0.5 rounded-md bg-white/10 backdrop-blur-md border border-white/15 text-[9px] sm:text-[10px] font-mono-code text-slate-300">
-                            {selectedProject.duration}
-                          </span>
-                        )}
                       </div>
-
-                      {/* Center Play Button (for playable video items) */}
-                      {!selectedProject.isComingSoon && (
-                        <div className="self-center my-auto">
-                          <div className="w-11 h-11 sm:w-16 sm:h-16 rounded-full bg-white text-black flex items-center justify-center shadow-2xl transform transition-transform group-hover:scale-110 group-hover:bg-cyan-400">
-                            <Play className="w-5 h-5 sm:w-7 sm:h-7 fill-current translate-x-0.5" />
-                          </div>
-                        </div>
-                      )}
-
-                      {/* Bottom Title & Description Overlay */}
-                      <div className="mt-auto">
-                        {selectedProject.isComingSoon ? (
-                          <div className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-amber-400 text-black font-mono-code text-[9px] sm:text-[11px] font-bold w-fit mb-1 sm:mb-1.5 shadow-lg">
-                            <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current" />
-                            <span>COMING SOON • IN PRODUCTION</span>
-                          </div>
-                        ) : (
-                          <div className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-cyan-400 text-black font-mono-code text-[9px] sm:text-[11px] font-bold w-fit mb-1 sm:mb-1.5 shadow-lg">
-                            <Play className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-current" />
-                            <span>CLICK TO STREAM 4K</span>
-                          </div>
-                        )}
-                        <h4 className="text-base sm:text-2xl lg:text-3xl font-display font-extrabold text-white tracking-tight drop-shadow-md">
-                          {selectedProject.title}
-                        </h4>
-                        <p className="text-[10px] sm:text-xs text-slate-200/90 max-w-xl mt-0.5 sm:mt-1 line-clamp-2 drop-shadow leading-relaxed">
-                          {selectedProject.overview}
-                        </p>
-                      </div>
-                    </div>
+                    )}
                   </div>
                 )}
               </div>
@@ -173,13 +106,15 @@ export const CinematicShowcaseSection: React.FC<CinematicShowcaseSectionProps> =
               {/* Title & Metadata Strip Under Player */}
               <div className="space-y-2 sm:space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <h3 className="text-base sm:text-xl font-display font-extrabold text-white">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-base sm:text-xl font-sans font-bold tracking-tight text-white">
                       {selectedProject.title}
                     </h3>
-                    <p className="text-[10px] sm:text-xs text-slate-400 font-mono-code mt-0.5">
-                      {selectedProject.subtitle || selectedProject.clientOrContext} • {selectedProject.duration || 'Production Master'}
-                    </p>
+                    {selectedProject.isComingSoon && (
+                      <span className="px-2 py-0.5 rounded-md bg-amber-400 text-black font-sans text-[10px] font-bold tracking-wider">
+                        COMING SOON
+                      </span>
+                    )}
                   </div>
 
                   <div className="flex items-center space-x-1.5 sm:space-x-2">
@@ -187,7 +122,7 @@ export const CinematicShowcaseSection: React.FC<CinematicShowcaseSectionProps> =
                       <button
                         type="button"
                         onClick={() => onOpenProjectById(selectedProject.id)}
-                        className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-white text-[11px] sm:text-xs font-mono-code flex items-center space-x-1 sm:space-x-1.5 transition-all cursor-pointer"
+                        className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-white text-[11px] sm:text-xs font-sans font-medium flex items-center space-x-1 sm:space-x-1.5 transition-all cursor-pointer"
                       >
                         <Layers className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-sky-400" />
                         <span>{selectedProject.id === 'project-redline' ? 'Breakdown Specs' : 'Project Details'}</span>
@@ -207,16 +142,12 @@ export const CinematicShowcaseSection: React.FC<CinematicShowcaseSectionProps> =
                   </div>
                 </div>
 
-                <p className="text-[11px] sm:text-sm text-slate-300 leading-relaxed">
-                  {selectedProject.overview}
-                </p>
-
                 {/* Software Stack */}
                 <div className="flex flex-wrap gap-1 sm:gap-1.5 pt-0.5 sm:pt-1">
                   {selectedProject.softwareStack.map((tech) => (
                     <span
                       key={tech}
-                      className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[9.5px] sm:text-[11px] font-mono-code text-slate-300"
+                      className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[9.5px] sm:text-[11px] font-sans font-medium text-slate-300"
                     >
                       {tech}
                     </span>
@@ -227,13 +158,10 @@ export const CinematicShowcaseSection: React.FC<CinematicShowcaseSectionProps> =
             </div>
 
             {/* Right Column: Interactive Playlist (5 Cols) */}
-            <div className="lg:col-span-5 flex flex-col space-y-2.5">
+            <div className="lg:col-span-5 flex flex-col space-y-2.5 font-sans">
               <div className="flex items-center justify-between px-1 mb-1">
-                <span className="text-xs font-mono-code text-slate-300 uppercase tracking-wider font-bold">
-                  PROJECT PLAYLIST ({PROJECTS_DATA.length})
-                </span>
-                <span className="text-[10px] font-mono-code text-slate-400">
-                  CLICK TO STREAM
+                <span className="text-xs font-sans text-slate-300 uppercase tracking-wider font-semibold">
+                  PROJECTS ({PROJECTS_DATA.length})
                 </span>
               </div>
 
@@ -263,12 +191,19 @@ export const CinematicShowcaseSection: React.FC<CinematicShowcaseSectionProps> =
                       </div>
 
                       {/* Info */}
-                      <div className="flex-1 min-w-0">
-                        <h4 className={`text-xs sm:text-sm font-sans font-bold tracking-tight truncate ${isSelected ? 'text-white' : 'text-slate-200'}`}>
-                          {project.title}
-                        </h4>
-                        <p className="text-[11px] text-slate-400 truncate mt-0.5">
-                          {project.categoryLabel} • {project.renderEngine}
+                      <div className="flex-1 min-w-0 font-sans">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <h4 className={`text-xs sm:text-sm font-sans font-bold tracking-tight truncate ${isSelected ? 'text-white' : 'text-slate-200'}`}>
+                            {project.title}
+                          </h4>
+                          {project.isComingSoon && (
+                            <span className="px-1.5 py-0.5 rounded bg-amber-400 text-black font-sans text-[9px] font-bold tracking-wider shrink-0">
+                              COMING SOON
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-[11px] font-sans text-slate-400 truncate mt-0.5">
+                          {project.renderEngine}
                         </p>
                       </div>
 

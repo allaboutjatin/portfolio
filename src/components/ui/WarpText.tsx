@@ -392,6 +392,9 @@ export const WarpText: React.FC<WarpTextProps> = ({
     let resizeObserver: ResizeObserver | null = null;
     let intersectionObserver: IntersectionObserver | null = null;
     let raf = 0;
+    let resizeRaf = 0;
+    let lastW = 0;
+    let lastH = 0;
     let disposed = false;
     let contextLost = false;
     let visible = true;
@@ -469,8 +472,19 @@ export const WarpText: React.FC<WarpTextProps> = ({
 
     const rasterize = async () => {
       const version = ++rasterVersion;
-      if (document.fonts?.ready) {
+      if ('fonts' in document) {
         try {
+          const p = propsRef.current;
+          if (p.parts && p.parts.length > 0) {
+            await Promise.all(
+              p.parts.flat().map((part) => {
+                const style = part.fontStyle || 'normal';
+                const weight = part.fontWeight || p.fontWeight || 700;
+                const family = part.fontFamily || p.fontFamily || 'sans-serif';
+                return document.fonts.load(`${style} ${weight} 48px ${family}`);
+              })
+            );
+          }
           await document.fonts.ready;
         } catch {}
       }
@@ -498,12 +512,25 @@ export const WarpText: React.FC<WarpTextProps> = ({
       const rect = container.getBoundingClientRect();
       const effectiveW = rect.width > 0 ? rect.width : container.clientWidth || window.innerWidth;
       const effectiveH = rect.height > 0 ? rect.height : container.clientHeight || 240;
+      if (effectiveW === lastW && effectiveH === lastH) return;
+      lastW = effectiveW;
+      lastH = effectiveH;
 
       renderer.dpr = getDpr();
       renderer.setSize(effectiveW, effectiveH);
+      canvas.style.width = '100%';
+      canvas.style.height = '100%';
       program.uniforms.uResolution.value[0] = gl.drawingBufferWidth;
       program.uniforms.uResolution.value[1] = gl.drawingBufferHeight;
       rasterize();
+    };
+
+    const scheduleResize = () => {
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = 0;
+        resize();
+      });
     };
 
     const onPointerMove = (event: PointerEvent) => {
@@ -565,7 +592,7 @@ export const WarpText: React.FC<WarpTextProps> = ({
       raf = requestAnimationFrame(loop);
     };
 
-    resizeObserver = new ResizeObserver(resize);
+    resizeObserver = new ResizeObserver(scheduleResize);
     resizeObserver.observe(container);
 
     intersectionObserver = new IntersectionObserver(
@@ -598,6 +625,7 @@ export const WarpText: React.FC<WarpTextProps> = ({
       disposed = true;
       contextRef.current = null;
       if (raf) cancelAnimationFrame(raf);
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
       resizeObserver?.disconnect();
       intersectionObserver?.disconnect();
       container.removeEventListener('pointermove', onPointerMove);

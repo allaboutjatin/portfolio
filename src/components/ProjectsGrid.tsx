@@ -1,10 +1,5 @@
-import React, { useState } from 'react';
-import { 
-  Layers, 
-  Sparkles, 
-  ArrowUpRight, 
-  Eye
-} from 'lucide-react';
+import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { motion, Variants } from 'framer-motion';
 import { ProjectItem } from '../types';
 import { PROJECTS_DATA } from '../data/projectsData';
@@ -56,8 +51,6 @@ const cardVariants: Variants = {
 };
 
 export const ProjectsGrid: React.FC<ProjectsGridProps> = ({ onSelectProject }) => {
-  const [hoveredProjectId, setHoveredProjectId] = useState<string | null>(null);
-
   return (
     <section id="projects-section" className="py-12 sm:py-24 relative z-10 bg-black text-white border-t border-white/10 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -74,9 +67,6 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({ onSelectProject }) =
             <h2 className="text-2xl sm:text-5xl font-display font-semibold text-white tracking-tight leading-[1.15]">
               Featured <em className="font-serif-italic font-normal text-[#9a9a9a] not-italic text-[1.08em] tracking-tight">3D & VFX</em> Projects
             </h2>
-            <p className="text-[#9a9a9a] text-xs sm:text-base max-w-2xl mt-1.5 sm:mt-2 leading-relaxed">
-              Have a look at all the projects created so far, featuring photoreal 3D cinematics, technical breakdowns, procedural simulations, and high-end visual productions.
-            </p>
           </div>
 
           <motion.div 
@@ -113,11 +103,7 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({ onSelectProject }) =
                   glowIntensity={1.0}
                   backgroundColor="#0b0b0e"
                   colors={['#38bdf8', '#c084fc', '#34d399']}
-                  onMouseEnter={() => {
-                    setHoveredProjectId(project.id);
-                    soundFx.playHover();
-                  }}
-                  onMouseLeave={() => setHoveredProjectId(null)}
+                  onMouseEnter={() => soundFx.playHover()}
                   onClick={() => {
                     soundFx.playClick();
                     onSelectProject(project);
@@ -125,42 +111,48 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({ onSelectProject }) =
                   className="group cursor-pointer hover:-translate-y-1 active:scale-[0.98] transition-all duration-300 w-full"
                 >
                   <div className="flex flex-col justify-between h-full">
-                    {/* Visual Preview Frame */}
+                    {/* Clean Visual Preview Frame (No Text Overlays on Thumbnail) */}
                     <div className="relative h-48 sm:h-72 w-full overflow-hidden bg-black rounded-t-[19px]">
-                      
-                      {/* Primary Beauty / Thumbnail Image */}
                       <img
                         src={project.heroImage}
                         alt={project.title}
-                        className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 opacity-90"
+                        className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                       />
-
-                      {project.isComingSoon && (
-                        <div className="absolute top-3 right-3 pointer-events-none">
-                          <span className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-amber-400 text-[9px] sm:text-[10px] font-mono-code text-black font-extrabold tracking-wider shadow-sm animate-pulse">
-                            COMING SOON
-                          </span>
-                        </div>
-                      )}
                     </div>
 
                     {/* Card Information */}
                     <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between space-y-3 sm:space-y-4">
                       <div>
-                        <div className="flex items-start justify-between gap-2">
-                          <h3 className="text-lg sm:text-xl font-sans font-bold tracking-tight text-white group-hover:text-sky-300 transition-colors">
-                            {project.title}
-                          </h3>
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-2 min-w-0">
+                            <h3 className="text-lg sm:text-xl font-sans font-bold tracking-tight text-white group-hover:text-sky-300 transition-colors">
+                              {project.title}
+                            </h3>
+                            {project.isComingSoon && (
+                              <span className="px-2 py-0.5 rounded-md bg-amber-400 text-[10px] font-mono-code text-black font-extrabold tracking-wider shrink-0">
+                                COMING SOON
+                              </span>
+                            )}
+                          </div>
                           <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
                         </div>
-                        
-                        <p className="text-[11px] sm:text-xs font-mono-code text-slate-400 mt-0.5 sm:mt-1">
-                          {project.subtitle || project.clientOrContext} • <span className="text-emerald-400">{project.renderEngine}</span>
-                        </p>
+                      </div>
 
-                        <p className="text-xs sm:text-sm text-slate-300 line-clamp-3 mt-2 leading-relaxed">
-                          {project.overview}
-                        </p>
+                      {/* Factual Software Stack & Year */}
+                      <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-white/10">
+                        {project.softwareStack.slice(0, 4).map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] font-mono-code text-slate-300"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                        {project.softwareStack.length > 4 && (
+                          <span className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] font-mono-code text-slate-400">
+                            +{project.softwareStack.length - 4}
+                          </span>
+                        )}
                       </div>
                     </div>
                   </div>

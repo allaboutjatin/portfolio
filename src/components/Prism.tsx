@@ -242,17 +242,35 @@ const Prism: React.FC<PrismProps> = ({
     });
     const mesh = new Mesh(gl, { geometry, program });
 
+    let resizeRaf = 0;
+    let lastW = 0;
+    let lastH = 0;
+    let disposed = false;
+
     const resize = () => {
+      if (disposed) return;
       const w = container.clientWidth || 1;
       const h = container.clientHeight || 1;
+      if (w === lastW && h === lastH) return;
+      lastW = w;
+      lastH = h;
       renderer.setSize(w, h);
+      gl.canvas.style.width = '100%';
+      gl.canvas.style.height = '100%';
       iResBuf[0] = gl.drawingBufferWidth;
       iResBuf[1] = gl.drawingBufferHeight;
       offsetPxBuf[0] = offX * dpr;
       offsetPxBuf[1] = offY * dpr;
       program.uniforms.uPxScale.value = 1 / ((gl.drawingBufferHeight || 1) * 0.1 * SCALE);
     };
-    const ro = new ResizeObserver(resize);
+    const scheduleResize = () => {
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = 0;
+        resize();
+      });
+    };
+    const ro = new ResizeObserver(scheduleResize);
     ro.observe(container);
     resize();
 
@@ -427,7 +445,9 @@ const Prism: React.FC<PrismProps> = ({
     }
 
     return () => {
+      disposed = true;
       stopRAF();
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
       ro.disconnect();
       document.removeEventListener('visibilitychange', handleVisibility);
       if (animationType === 'hover') {

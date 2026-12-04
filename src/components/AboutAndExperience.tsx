@@ -4,9 +4,7 @@ import {
   MapPin, 
   Sparkles,
   ArrowRight,
-  Cpu,
-  Layers,
-  Activity
+  Cpu
 } from 'lucide-react';
 import { soundFx } from '../utils/audioFx';
 import { GradientButton } from './ui/gradient-button';
@@ -234,11 +232,11 @@ export const AboutAndExperience: React.FC<AboutAndExperienceProps> = ({
                     <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
                     <span className="text-[11px] font-mono-code uppercase tracking-wider text-slate-300 font-bold flex items-center gap-1.5">
                       <Cpu className="w-3.5 h-3.5 text-cyan-400" />
-                      <span>Look-Dev Shader Core</span>
+                      <span>Shader Core</span>
                     </span>
                   </div>
-                  <span className="text-[10px] font-mono-code text-slate-400 bg-white/5 px-2 py-0.5 rounded-md border border-white/10">
-                    WebGL 2.0
+                  <span className="text-[10px] font-mono-code text-white font-semibold">
+                    {activePreset.name}
                   </span>
                 </div>
 
@@ -254,25 +252,10 @@ export const AboutAndExperience: React.FC<AboutAndExperienceProps> = ({
                     }}
                     className="w-full h-full"
                   />
-
-                  {/* HUD Overlay elements */}
-                  <div className="absolute top-2.5 left-2.5 px-2 py-1 rounded-md bg-black/60 backdrop-blur-md border border-white/10 text-[9px] font-mono-code text-slate-300 flex items-center gap-1 pointer-events-none">
-                    <Activity className="w-3 h-3 text-emerald-400" />
-                    <span>60 FPS • GPU LIVE</span>
-                  </div>
-
-                  <div className="absolute bottom-2.5 right-2.5 px-2 py-1 rounded-md bg-black/60 backdrop-blur-md border border-white/10 text-[9px] font-mono-code text-slate-300 flex items-center gap-1 pointer-events-none">
-                    <Layers className="w-3 h-3 text-purple-400" />
-                    <span>GLSL SIMPLEX</span>
-                  </div>
                 </div>
 
                 {/* Interactive Preset Buttons */}
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between text-[10px] font-mono-code text-slate-400">
-                    <span>SHADER SPECTRUM PRESETS</span>
-                    <span className="text-white font-semibold">{activePreset.name}</span>
-                  </div>
                   <div className="grid grid-cols-4 gap-1.5">
                     {ORB_PRESETS.map((preset, idx) => {
                       const isActive = activePresetIndex === idx;

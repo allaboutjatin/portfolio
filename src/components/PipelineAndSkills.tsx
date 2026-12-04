@@ -273,7 +273,7 @@ export const PipelineAndSkills: React.FC = () => {
               <div>
                 <div className="inline-flex items-center space-x-2 text-[10px] sm:text-xs font-mono-code text-slate-300 uppercase tracking-widest mb-1 font-semibold">
                   <Cpu className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-sky-400" />
-                  <span>Production Toolchain (Scroll to Glide)</span>
+                  <span>Production Toolchain</span>
                 </div>
                 <h2 className="text-xl sm:text-4xl lg:text-5xl font-display font-semibold text-white tracking-tight leading-[1.15]">
                   Pipelines & <em className="font-serif-italic font-normal text-[#9a9a9a] not-italic text-[1.08em] tracking-tight">Software Toolchain</em>
@@ -493,7 +493,7 @@ export const PipelineAndSkills: React.FC = () => {
           {/* Bottom subtle scroll helper indicator */}
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-2 sm:mt-4 text-center">
             <span className="text-[10px] sm:text-[11px] font-mono-code text-slate-500 uppercase tracking-widest">
-              ↓ Scroll to glide through toolchain • Pinned in center
+              ↓ Scroll to explore tools
             </span>
           </div>
 

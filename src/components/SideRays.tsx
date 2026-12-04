@@ -177,23 +177,38 @@ void main() {
       const mesh = new Mesh(gl, { geometry, program });
       meshRef.current = mesh;
 
+      let resizeRaf = 0;
+      let lastW = 0;
+      let lastH = 0;
+
       const updateSize = () => {
         if (!containerRef.current || !renderer) return;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        renderer.dpr = dpr;
         const w = containerRef.current.clientWidth || window.innerWidth;
         const h = containerRef.current.clientHeight || window.innerHeight;
+        if (w === lastW && h === lastH) return;
+        lastW = w;
+        lastH = h;
+        renderer.dpr = dpr;
         renderer.setSize(w, h);
+        gl.canvas.style.width = '100%';
+        gl.canvas.style.height = '100%';
         if (uniformsRef.current?.iResolution) {
           uniformsRef.current.iResolution.value = [w * dpr, h * dpr];
         }
       };
 
+      const scheduleResize = () => {
+        if (resizeRaf) cancelAnimationFrame(resizeRaf);
+        resizeRaf = requestAnimationFrame(() => {
+          resizeRaf = 0;
+          updateSize();
+        });
+      };
+
       updateSize();
 
-      const ro = new ResizeObserver(() => {
-        updateSize();
-      });
+      const ro = new ResizeObserver(scheduleResize);
       ro.observe(containerRef.current);
 
       const loop = (t: number) => {
@@ -214,7 +229,7 @@ void main() {
         }
       };
 
-      window.addEventListener('resize', updateSize);
+      window.addEventListener('resize', scheduleResize);
       animationIdRef.current = requestAnimationFrame(loop);
 
       cleanupFunctionRef.current = () => {
@@ -222,8 +237,12 @@ void main() {
           cancelAnimationFrame(animationIdRef.current);
           animationIdRef.current = null;
         }
+        if (resizeRaf) {
+          cancelAnimationFrame(resizeRaf);
+          resizeRaf = 0;
+        }
         ro.disconnect();
-        window.removeEventListener('resize', updateSize);
+        window.removeEventListener('resize', scheduleResize);
         if (renderer) {
           try {
             const loseCtx = renderer.gl.getExtension('WEBGL_lose_context');

@@ -175,15 +175,23 @@ export const GooeyNav: React.FC<GooeyNavProps> = ({
       textRef.current?.classList.add('active');
     }
 
+    let resizeRaf = 0;
     const resizeObserver = new ResizeObserver(() => {
-      const currentActiveLi = navRef.current?.querySelectorAll('li')[activeIndex] as HTMLElement | undefined;
-      if (currentActiveLi) {
-        updateEffectPosition(currentActiveLi);
-      }
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = 0;
+        const currentActiveLi = navRef.current?.querySelectorAll('li')[activeIndex] as HTMLElement | undefined;
+        if (currentActiveLi) {
+          updateEffectPosition(currentActiveLi);
+        }
+      });
     });
 
     resizeObserver.observe(containerRef.current);
-    return () => resizeObserver.disconnect();
+    return () => {
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      resizeObserver.disconnect();
+    };
   }, [activeIndex, items]);
 
   return (

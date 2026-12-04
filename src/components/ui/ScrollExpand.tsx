@@ -172,20 +172,35 @@ export const ScrollExpand: React.FC<ScrollExpandProps> = ({
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let raf = 0;
+    let resizeRaf = 0;
     let current = 0;
     let target = 0;
     let stageH = 0;
+    let lastStageH = -1;
+    let lastTrackH = -1;
+    let lastWidth = -1;
     let running = false;
 
     const measure = () => {
       const c = propsRef.current;
       stageH = c.useWindowScroll ? window.innerHeight : root.clientHeight;
       if (stageH <= 0) return;
-      stage.style.height = `${stageH}px`;
-      track.style.height = `${stageH * (1 + Math.max(0, c.scrollDistance) + Math.max(0, c.holdDistance))}px`;
 
+      const trackH = stageH * (1 + Math.max(0, c.scrollDistance) + Math.max(0, c.holdDistance));
       const w = root.clientWidth || stageH;
-      stage.style.setProperty('--se-title-size', `${clamp(w * 0.075, 20, 84)}px`);
+
+      if (stageH !== lastStageH) {
+        lastStageH = stageH;
+        stage.style.height = `${stageH}px`;
+      }
+      if (trackH !== lastTrackH) {
+        lastTrackH = trackH;
+        track.style.height = `${trackH}px`;
+      }
+      if (w !== lastWidth) {
+        lastWidth = w;
+        stage.style.setProperty('--se-title-size', `${clamp(w * 0.075, 20, 84)}px`);
+      }
     };
 
     const readProgress = () => {
@@ -234,6 +249,14 @@ export const ScrollExpand: React.FC<ScrollExpandProps> = ({
       applyProgress(current);
     };
 
+    const scheduleResize = () => {
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = 0;
+        onResize();
+      });
+    };
+
     measure();
     target = readProgress();
     current = target;
@@ -241,8 +264,8 @@ export const ScrollExpand: React.FC<ScrollExpandProps> = ({
 
     const scroller = useWindowScroll ? window : root;
     scroller.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onResize);
-    const ro = new ResizeObserver(onResize);
+    window.addEventListener('resize', scheduleResize);
+    const ro = new ResizeObserver(scheduleResize);
     ro.observe(root);
 
     // Smooth intro scale up and blur reveal animation on mount
@@ -276,9 +299,10 @@ export const ScrollExpand: React.FC<ScrollExpandProps> = ({
 
     return () => {
       if (raf) cancelAnimationFrame(raf);
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
       if (introRaf) cancelAnimationFrame(introRaf);
       scroller.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onResize);
+      window.removeEventListener('resize', scheduleResize);
       ro.disconnect();
     };
   }, [applyProgress, useWindowScroll]);

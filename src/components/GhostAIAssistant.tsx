@@ -656,7 +656,7 @@ export const GhostAIAssistant: React.FC<GhostAIAssistantProps> = ({
       )
     ) {
       return {
-        text: `Jatin’s Core Technical Stack & Proficiency 💻⚡:\n\n• Unreal Engine 5.6 (96%): Lumen real-time ray-traced GI, Nanite geometry, Sequencer cinematic director, Movie Render Queue (MRQ) 32-bit EXRs.\n• Autodesk Maya (95%): High-precision quad Sub-D hard-surface modeling, complex UDIM UV layout, CAD optimization.\n• SideFX Houdini 20 (92%): FLIP fluid dynamics, procedural VEX node networks, sparse pyro combustion.\n• Substance 3D Painter & Designer (94%): Multi-layer automotive clearcoat shaders, procedural weathering masks.\n• DaVinci Resolve Studio (92%) & Foundry Nuke (89%): ACEScg color pipeline, 35mm optical halation, Cryptomatte multi-pass compositing.\n• Ableton Live Suite 12: High-impact cinematic sound design and custom audio mixing.`,
+        text: `Jatin’s Core Software & Tools 💻:\n\n• Unreal Engine 5 / 5.6\n• Autodesk Maya & 3ds Max\n• SideFX Houdini\n• Substance 3D Painter & Designer\n• DaVinci Resolve Studio & Foundry NukeX\n• Adobe Premiere Pro, After Effects & Photoshop\n• EmberGen & Ableton Live Suite 12`,
         quickActions: [
           {
             label: 'Explore Skills Pipeline ⚡',
@@ -695,7 +695,7 @@ export const GhostAIAssistant: React.FC<GhostAIAssistantProps> = ({
       )
     ) {
       return {
-        text: `Featured 3D & Cinematic Projects 🎬:\n\n1. PROJECT REDLINE: Hypercar cinematic in Unreal Engine 5.6 featuring multi-layer clearcoat shaders, high-speed camera tracking, and full LookDev breakdown.\n2. MEXICANA: Atmospheric mid-century desert fuel station with dynamic sun god-rays, volumetric dust, and retro 35mm film grading.\n3. F1 UNREAL CINEMATIC: Class-A CAD conversion, aerodynamic CFD visualizer, and glowing carbon ceramic brake lookdev (In Production).\n4. BHARAT PETROLEUM (BPCL): Commercial product film with Houdini FLIP fluid fuel mechanics and broadcast studio lookdev.\n5. THE LOST CASTLE: Massive Nanite ancient citadel with dynamic SpeedTree wind and volumetric atmosphere.\n6. THE BEACH: Photorealistic ocean shoreline featuring Single Layer Water shading and Gerstner waves.`,
+        text: `Featured 3D & Cinematic Projects 🎬:\n\n1. PROJECT REDLINE\n2. MEXICANA\n3. F1 (Coming Soon)\n4. BHARAT PETROLEUM (BPCL)\n5. THE LOST CASTLE\n6. THE BEACH`,
         quickActions: [
           {
             label: 'View Projects Grid 🎨',
